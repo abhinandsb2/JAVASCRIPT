@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Simple Quiz App</title>
+</head>
+<body>
+  <h2 id="question"></h2>
+
+  <div>
+    <input type="radio" name="option" value="a"> <span id="a_text"></span><br>
+    <input type="radio" name="option" value="b"> <span id="b_text"></span><br>
+    <input type="radio" name="option" value="c"> <span id="c_text"></span><br>
+    <input type="radio" name="option" value="d"> <span id="d_text"></span><br>
+  </div>
+
+  <button id="nextBtn">Next</button>
+
+  <p id="result"></p>
+
+  <script>
+    const quiz = [
+      { question: "1. Capital of France?", a: "Berlin", b: "Paris", c: "Rome", d: "London", correct: "b" },
+      { question: "2. 2 + 2 = ?", a: "3", b: "4", c: "5", d: "6", correct: "b" },
+      { question: "3. Largest planet?", a: "Earth", b: "Mars", c: "Jupiter", d: "Venus", correct: "c" },
+      { question: "4. HTML stands for?", a: "Hyper Text Markup Language", b: "Home Tool Markup Language", c: "High Text Machine Language", d: "None", correct: "a" },
+      { question: "5. CSS is used for?", a: "Styling", b: "Programming", c: "Database", d: "Networking", correct: "a" }
+    ];
+
+    let current = 0;
+    let score = 0;
+
+    const qEl = document.getElementById("question");
+    const a_text = document.getElementById("a_text");
+    const b_text = document.getElementById("b_text");
+    const c_text = document.getElementById("c_text");
+    const d_text = document.getElementById("d_text");
+    const result = document.getElementById("result");
+
+    function loadQuestion() {
+      const q = quiz[current];
+      qEl.textContent = q.question;
+      a_text.textContent = q.a;
+      b_text.textContent = q.b;
+      c_text.textContent = q.c;
+      d_text.textContent = q.d;
+      document.querySelectorAll('input[name="option"]').forEach(opt => opt.checked = false);
+    }
+
+    function getSelected() {
+      const answer = document.querySelector('input[name="option"]:checked');
+      return answer ? answer.value : null;
+    }
+
+    document.getElementById("nextBtn").addEventListener("click", () => {
+      const answer = getSelected();
+      if (!answer) {
+        alert("Please select an answer!");
+        return;
+      }
+
+      if (answer === quiz[current].correct) {
+        score++;
+      }
+
+      current++;
+
+      if (current < quiz.length) {
+        loadQuestion();
+      } else {
+        showResult();
+      }
+    });
+
+    function showResult() {
+      document.body.innerHTML = `
+        <h2>You scored ${score} out of ${quiz.length}</h2>
+        <h3>Correct Answers:</h3>
+        <ul>
+          ${quiz.map(q => `<li>${q.question} - <b>${q[q.correct]}</b></li>`).join('')}
+        </ul>
+      `;
+    }
+
+    loadQuestion();
+  </script>
+</body>
+</html>

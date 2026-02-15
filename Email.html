@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EMAIL</title>
+ 
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+    <script type="text/javascript">
+        (function () {
+            emailjs.init({
+                publicKey: "12WvmbB5orLJSPNPd",
+            });
+        })();
+    </script>
+
+</head>
+<body>
+
+    <section class="Contact" id="Contact">
+        <h1 class="heading1">~CONTACT US~</h1>
+        <form action="" id="fromcontact" onsubmit="sendEmail(event)">
+            <div class="in-box">
+                <input type="name" placeholder="name" id="name">
+            </div>
+            <div class="in-box">
+                <input type="email" placeholder="email" id="email">
+            </div>
+            <div class="in-box">
+                <input type="number" placeholder="number" id="number">
+            </div>
+            <textarea name="address"
+            placeholder="Your message"
+            id="message"
+            rows="2"
+            ></textarea>
+            <br>
+            <button type="submit">Send Message</button>
+        </form>
+    </section>
+
+    <script src="email.js"></script>
+    
+</body>
+</html>

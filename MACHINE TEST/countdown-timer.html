@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Simple Countdown Timer</title>
+</head>
+<body>
+  <h1>Countdown Timer</h1>
+  <p id="timer"></p>
+
+  <script>
+    // Set the target date and time
+    const countDownDate = new Date("Jan 1, 2026 00:00:00").getTime();
+
+    // Update the countdown every second
+    const x = setInterval(function() {
+      const now = new Date().getTime();
+      const distance = countDownDate - now;
+
+      // Calculate time parts
+      const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+      // Display the result
+      document.getElementById("timer").innerHTML =
+        days + "d " + hours + "h " + minutes + "m " + seconds + "s ";
+
+      // When countdown is finished
+      if (distance < 0) {
+        clearInterval(x);
+        document.getElementById("timer").innerHTML = "Time's up!";
+      }
+    }, 1000);
+  </script>
+</body>
+</html>

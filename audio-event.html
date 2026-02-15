@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <audio id="myAudio" src="./cat-meow-8-fx-306184.mp3" controls></audio>
+
+    <button onclick="playaudio()">PLAY</button>
+
+    <button onclick="pauseaudio()">PAUSE</button>
+
+
+    <script>
+
+        const myAudio = document.getElementById("myAudio")
+        //play event
+        document.addEventListener("click", function (){
+            myAudio.play();
+        },{once: true});
+
+
+        //audio pause
+        function pauseaudio() {
+            const audio = document.getElementById("myAudio")
+            audio.pause();
+        }
+
+        //end audio
+        myAudio.addEventListener("ended", function (){
+            alert("audio ended");
+        });
+
+
+    </script>
+</body>
+</html>

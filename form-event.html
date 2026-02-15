@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+<form id="myform">
+    <input type="text" id="text" placeholder="Enter Username!"><br><br>
+
+    <input type="password" id="password" placeholder="Enter Password!"><br><br>
+
+    <button type="submit">Submit</button>
+    <button type="reset">Reset</button>
+</form>
+
+<script>
+
+    let username = document.getElementById("text")
+    let email = document.getElementById("email");
+
+    let form = document.getElementById("myform")
+    form.addEventListener("submit",function(event){
+        event.preventDefault();
+
+        let Username = document.getElementById("text").value;
+        let password = document.getElementById("password").value
+
+        alert("Form Submitted With Password:" + password);
+    });
+
+    form.addEventListener("reset",()=>{
+        alert("Form has been reset")
+    })
+
+
+    password.addEventListener("focus",(e) => {
+        console.log("input field focused");
+        password.style.background="yellow"
+    })
+    text.addEventListener("focus", (e)=>{
+        console.log("input field focused");
+        email.style.background="cyan"
+    })
+
+
+    password.addEventListener("blur", () =>{
+        console.log("input field lost focus");
+        password.style.background="red"   
+    })
+    text.addEventListener("blur", () =>{
+        console.log("input field lost focus");
+       text.style.background="yellow"        
+    })
+
+    password.addEventListener("change", () =>{
+        console.log("Value changed to:", password.value);
+        password.style.background="red"
+        
+    });
+
+    text.addEventListener("change", () =>{
+        console.log("Value changed to:", text.value);
+        text.style.background="yellow"
+        
+    });
+
+
+    password.addEventListener("input", () =>{
+        console.log("Typing..... current value:", password.value);
+        
+    });
+
+    username.addEventListener("input", () => {
+        console.log("Typing ..... current value:", text.value);
+        
+    });
+
+
+</script>
+</body>
+</html>

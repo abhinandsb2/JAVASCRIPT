@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+    <script>
+        document.addEventListener("keydown", (ev) => {   //used to  quick reaction
+            console.log(ev.key);
+            
+        })
+
+        document.addEventListener("keyup", (ev) => {   //wait till release the buttonl
+            console.log(ev.key);
+            
+        })
+
+        document.addEventListener("keypress",(ev) => {    //react same as keydown and 
+            console.log(ev.key);   
+            
+        })
+    </script>
+</body>
+</html>

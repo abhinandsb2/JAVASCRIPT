@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EVENT</title>
+</head>
+<body>
+
+    <button id="btn">Click Me</button>
+
+    <!-- <div id="box" style="height: 100px; width: 100px; background-color: red;"></div> -->
+    
+    <script>
+
+        // let btn = document.getElementById("btn")
+        // btn.addEventListener("click",()=>{
+        //     console.log("mouse single clicked");
+            
+        // });
+
+
+        // btn.addEventListener("click",()=>{
+        //     console.log("mouse clicked");
+            
+        // });
+
+        // let btn = document.getElementById("btn")
+        // btn.addEventListener("dblclick",()=>{
+        //     console.log("mouse double clicked");
+            
+        // });
+
+        // let btn = document.getElementById("btn")
+        // btn.addEventListener("mousedown",()=>{
+        //     console.log("mouse down");
+            
+        // });
+
+        // let btn = document.getElementById("btn")
+        // btn.addEventListener("mouseup",()=>{
+        //     console.log("mouse up");
+            
+        // });
+
+        // let btn = document.getElementById("btn")
+        // btn.addEventListener("mousemove",()=>{
+        //     console.log("mouse move clicked");
+            
+        // });
+
+        // let btn = document.getElementById("btn")
+        // btn.addEventListener("mouseover",()=>{
+        //     box.style.background = "yellow"
+            
+        // });
+
+        // let box = document.getElementById("box")
+        // box.addEventListener("mouseout",()=>{
+        //     box.style.background = "green"
+        // });
+
+        // let btn = document.getElementById("btn")
+        // btn.addEventListener("mouseenter",()=>{
+        //     console.log("mouse enter clicked");
+            
+        // });
+
+        // let btn = document.getElementById("btn")
+        // btn.addEventListener("mouseleave",()=>{
+        //     console.log("mouse leave clicked");
+            
+        // });
+
+        let btn = document.getElementById("btn")
+        btn.addEventListener("contextmenu",(e)=>{
+            e.preventDefault();
+            alert("right click is disbaled")
+        })
+
+
+        
+
+        
+        
+
+    </script>
+
+    
+</body>
+</html>

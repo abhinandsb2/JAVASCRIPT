@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body {
+            height: 2000px;
+        }
+        #msg {
+            position: fixed;
+        }
+    </style>
+</head>
+<body>
+    
+    <!-- <p id="msg">resize the wimdow</p> -->
+    <!-- <p id="msg">scroll down</p> -->
+    <p id="msg">waiting for online</p>
+
+
+     <!-- <h3>LOAD EVENT</h3>
+    <h3>UNLOAD EVENT</h3>
+    <h3>BEFORE UNLOAD</h3>
+    <h3>RESIZE</h3> -->
+    <!-- <h3>SCROLL EVENT</h3> -->
+     <!-- <h3>OFFLINE</h3> -->
+    <!-- <h3>ONLINE</h3> --> 
+
+    <script>
+
+        //javascript provides window events that allow developers to respond to action
+
+
+
+        // LOAD
+        // window.addEventListener("load", (e) => {
+        //     document.getElementById("msg").textContent = "Page loaded successfully"
+        // });
+
+        // //UNLOAD
+        // window.addEventListener("unload", () => {
+        //     console.log("Page is unloading (refresh, close, or naviagte away)");
+        //     //you cannot update the DOM here because the page is unloading.
+        //     //usually used for cleanup or analytics.
+
+        // });
+
+        // //BEFORE UNLOAD
+        // window.addEventListener("beforeunload", (event) => {
+        //     event.preventDefault();
+        //     event.returnValue = "";
+        // });
+
+        //RESIZE
+        // window.addEventListener("resize", () => {
+        //     document.getElementById("msg").textContent =
+        //     "window size : " + window.innerWidth + "X" + window.innerHeight;
+        // });
+
+        //SCROLL
+        // window.addEventListener("scroll", (event) => {
+        //     document.getElementById("msg").textContent = 
+        //     "scroll postion :" + window.scrollY;
+        // });
+
+        //OFFLINE
+        const msg = document.getElementById("msg")
+
+        window.addEventListener("offline", () => {
+            msg.textContent = " you are offline!";
+            console.log("you are offline");
+        });
+
+        //ONLINE
+        // const msg = document.getElementById("msg")
+
+        window.addEventListener("online", () => {
+            msg.textContent = " you are back online";
+            console.log("you are back online");
+            
+        });
+
+    </script>
+    
+</body>
+</html>

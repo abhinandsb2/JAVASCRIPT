@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DOM</title>
+</head>
+<body>
+<!-- object oriented representaion of webpages is called DOM ---DOCUMENT OBJECT MODEL-->
+<!-- html elements in access cheyyam saannm
+ getElementById()
+ getElementsByClassName()
+ getElementsByTagName()
+ getElementsByName()
+ querySelector()
+ querySelectorAll()
+ -->
+
+
+
+
+ <h1 id="head">Hello</h1>
+ <p class="para">HTML</p>
+ <h3>Lorem ipsum dolor sit amet.</h3>
+ <h3>Lorem ipsum dolor sit amet.</h3>
+
+ <h4>lorem</h4>
+ <h4>Lorem, ipsum.</h4>
+
+
+ <input type="text" name="name">
+ <input type="text" name="name">
+
+
+ <script>
+    // document.getElementById("")
+    const heading = document.getElementById("head")
+    console.log(heading);
+    console.log(heading.innerText);
+
+    // get element by class name
+    const paragraph = document.getElementsByClassName("para")
+    console.log(paragraph);
+    console.log(paragraph[0]);
+    console.log(paragraph[0].innerText);
+    paragraph[0].style.fontWeight="bold"
+
+    //get element by tag name
+    const tag = document.getElementsByTagName("h3")
+    console.log(tag.length);
+    console.log(tag[0]);
+    console.log(tag[0].innerText);
+    tag[0].style.color="red" //color
+    tag[1].style.fontStyle="italic"
+    tag[1].style.fontWeight="bold"
+    
+    //get elelment by name 
+    const UserName = document.getElementsByName("name")
+    console.log(UserName);
+    console.log(UserName[1]);
+    UserName[0].value="komu"
+    
+    
+    
+
+
+    
+    
+    
+    
+
+
+
+
+    
+    
+    
+
+    
+    
+ </script>
+</body>
+</html> 

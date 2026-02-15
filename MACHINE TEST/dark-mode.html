@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dark Mode Toggle</title>
+  <style>
+    body {
+      background-color: white;
+      color: black;
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding-top: 50px;
+      transition: background-color 0.3s, color 0.3s;
+    }
+
+    body.dark-mode {
+      background-color: black;
+      color: white;
+    }
+
+    button {
+      padding: 10px 20px;
+      cursor: pointer;
+      border: none;
+      border-radius: 5px;
+      background-color: gray;
+      color: white;
+    }
+  </style>
+</head>
+<body>
+  <h1>Dark Mode Example</h1>
+  <p>Click the button to toggle dark mode!</p>
+  <button id="toggleBtn">Toggle Dark Mode</button>
+
+  <script>
+    const button = document.getElementById('toggleBtn');
+    const body = document.body;
+
+    button.addEventListener('click', () => {
+      body.classList.toggle('dark-mode');
+
+      // Optional: Save user preference
+      if (body.classList.contains('dark-mode')) {
+        localStorage.setItem('theme', 'dark');
+      } else {
+        localStorage.setItem('theme', 'light');
+      }
+    });
+
+    // Load saved theme (optional)
+    if (localStorage.getItem('theme') === 'dark') {
+      body.classList.add('dark-mode');
+    }
+  </script>
+</body>
+</html>
